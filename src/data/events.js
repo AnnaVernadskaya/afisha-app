@@ -6,6 +6,7 @@ const events = [
     location: 'Филармония',
     category: 'Концерт',
     description: 'Живой джаз',
+    isFavorite: false,
   },
   {
     id: 2,
@@ -14,6 +15,7 @@ const events = [
     location: 'Театр оперы и балета',
     category: 'Театр',
     description: 'Новогодний балет',
+    isFavorite: false,
   },
   {
     id: 3,
@@ -22,6 +24,7 @@ const events = [
     location: 'Городская галерея',
     category: 'Выставка',
     description: 'Работы молодых художников',
+    isFavorite: false,
   },
   {
     id: 4,
@@ -30,6 +33,7 @@ const events = [
     location: 'Дворец спорта',
     category: 'Концерт',
     description: 'Пять групп на одной сцене',
+    isFavorite: false,
   },
   {
     id: 5,
@@ -38,6 +42,7 @@ const events = [
     location: 'Кинотеатр «Звезда»',
     category: 'Кино',
     description: 'Показ трёх классических фильмов подряд',
+    isFavorite: false,
   },
   {
     id: 6,
@@ -46,6 +51,7 @@ const events = [
     location: 'Драматический театр',
     category: 'Театр',
     description: 'Комедия Гоголя в новой постановке',
+    isFavorite: false,
   },
 ];
 

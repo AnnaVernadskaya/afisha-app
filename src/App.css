@@ -16,3 +16,19 @@
   border-radius: 8px;
   padding: 16px;
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.filters button.active {
+  background-color: #333;
+  color: white;
+}
+
+.favorite-mark {
+  color: orange;
+}
