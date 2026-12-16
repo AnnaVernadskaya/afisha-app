@@ -1,6 +1,6 @@
 import EventCard from './EventCard';
 
-function EventList({ events, onToggleFavorite }) {
+function EventList({ events }) {
   if (events.length === 0) {
     return <p>Нет мероприятий</p>;
   }
@@ -17,7 +17,6 @@ function EventList({ events, onToggleFavorite }) {
           category={event.category}
           description={event.description}
           isFavorite={event.isFavorite}
-          onToggleFavorite={onToggleFavorite}
         />
       ))}
     </div>
