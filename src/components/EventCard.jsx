@@ -12,7 +12,6 @@ function EventCard({
     <div className="event-card">
       <h2>
         {title}
-        {}
         {isFavorite && <span className="favorite-mark"> ★</span>}
       </h2>
       <p><strong>Дата:</strong> {date}</p>
@@ -20,7 +19,6 @@ function EventCard({
       <p><strong>Категория:</strong> {category}</p>
       <p>{description}</p>
 
-      {}
       <button onClick={() => onToggleFavorite(id)}>
         {isFavorite ? 'Убрать из избранного' : 'В избранное'}
       </button>

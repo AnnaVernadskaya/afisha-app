@@ -32,3 +32,25 @@
 .favorite-mark {
   color: orange;
 }
+
+.event-form {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+}
+
+.organizers {
+  margin-top: 30px;
+}
