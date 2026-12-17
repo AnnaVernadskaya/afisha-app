@@ -1,4 +1,4 @@
-import { createContext, useState } from 'react';
+import { createContext, useState, useCallback } from 'react';
 import initialEvents from '../data/events';
 
 export const FavoritesContext = createContext();
@@ -6,13 +6,13 @@ export const FavoritesContext = createContext();
 export function FavoritesProvider({ children }) {
   const [events, setEvents] = useState(initialEvents);
 
-  function toggleFavorite(id) {
-    setEvents(
-      events.map((event) =>
+  const toggleFavorite = useCallback((id) => {
+    setEvents((prevEvents) =>
+      prevEvents.map((event) =>
         event.id === id ? { ...event, isFavorite: !event.isFavorite } : event
       )
     );
-  }
+  }, []);
 
   function addEvent(newEvent) {
     const event = {

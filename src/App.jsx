@@ -9,16 +9,20 @@ function App() {
   return (
     <FavoritesProvider>
       <div className="app">
-        <nav className="nav">
-          <Link to="/">Главная</Link>
-          <Link to="/favorites">Избранное</Link>
-        </nav>
+        <header>
+          <nav className="nav" aria-label="Основное меню">
+            <Link to="/">Главная</Link>
+            <Link to="/favorites">Избранное</Link>
+          </nav>
+        </header>
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/events/:id" element={<EventDetails />} />
-          <Route path="/favorites" element={<Favorites />} />
-        </Routes>
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/events/:id" element={<EventDetails />} />
+            <Route path="/favorites" element={<Favorites />} />
+          </Routes>
+        </main>
       </div>
     </FavoritesProvider>
   );

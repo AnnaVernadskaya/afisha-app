@@ -1,6 +1,10 @@
+import { useContext } from 'react';
+import { FavoritesContext } from '../context/FavoritesContext';
 import EventCard from './EventCard';
 
 function EventList({ events }) {
+  const { toggleFavorite } = useContext(FavoritesContext);
+
   if (events.length === 0) {
     return <p>Нет мероприятий</p>;
   }
@@ -17,6 +21,7 @@ function EventList({ events }) {
           category={event.category}
           description={event.description}
           isFavorite={event.isFavorite}
+          onToggleFavorite={toggleFavorite}
         />
       ))}
     </div>

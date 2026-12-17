@@ -1,4 +1,4 @@
-import { useState, useContext } from 'react';
+import { useState, useContext, useMemo } from 'react';
 import { FavoritesContext } from '../context/FavoritesContext';
 import EventForm from '../components/EventForm';
 import EventList from '../components/EventList';
@@ -11,12 +11,15 @@ function Home() {
   const categories = [...new Set(events.map((event) => event.category))];
   const filters = ['Все', 'Избранное', ...categories];
 
-  let filteredEvents = events;
-  if (filter === 'Избранное') {
-    filteredEvents = events.filter((event) => event.isFavorite);
-  } else if (filter !== 'Все') {
-    filteredEvents = events.filter((event) => event.category === filter);
-  }
+  const filteredEvents = useMemo(() => {
+    if (filter === 'Избранное') {
+      return events.filter((event) => event.isFavorite);
+    }
+    if (filter !== 'Все') {
+      return events.filter((event) => event.category === filter);
+    }
+    return events;
+  }, [events, filter]);
 
   return (
     <div>
@@ -30,6 +33,7 @@ function Home() {
             key={name}
             className={filter === name ? 'active' : ''}
             onClick={() => setFilter(name)}
+            aria-pressed={filter === name}
           >
             {name}
           </button>

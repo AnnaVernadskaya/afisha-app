@@ -73,3 +73,11 @@
   border-radius: 8px;
   padding: 20px;
 }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #1e88e5;
+  outline-offset: 2px;
+}
