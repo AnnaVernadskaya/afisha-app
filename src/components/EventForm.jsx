@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Paper, Typography, TextField, MenuItem, Button, Stack } from '@mui/material';
 
 function EventForm({ onAddEvent }) {
   const [title, setTitle] = useState('');
@@ -41,58 +42,62 @@ function EventForm({ onAddEvent }) {
   }
 
   return (
-    <form className="event-form" onSubmit={handleSubmit}>
-      <h2>Добавить мероприятие</h2>
+    <Paper
+      component="form"
+      variant="outlined"
+      onSubmit={handleSubmit}
+      noValidate
+      sx={{ p: 2, mb: 3 }}
+    >
+      <Typography variant="h5" component="h2" gutterBottom>
+        Добавить мероприятие
+      </Typography>
 
-      <div className="form-field">
-        <label htmlFor="title">Название</label>
-        <input
+      <Stack spacing={2}>
+        <TextField
           id="title"
-          type="text"
+          label="Название"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          error={Boolean(errors.title)}
+          helperText={errors.title}
         />
-        {errors.title && <span className="error">{errors.title}</span>}
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="date">Дата</label>
-        <input
+        <TextField
           id="date"
+          label="Дата"
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
+          error={Boolean(errors.date)}
+          helperText={errors.date}
+          slotProps={{ inputLabel: { shrink: true } }}
         />
-        {errors.date && <span className="error">{errors.date}</span>}
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="location">Место</label>
-        <input
+        <TextField
           id="location"
-          type="text"
+          label="Место"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
+          error={Boolean(errors.location)}
+          helperText={errors.location}
         />
-        {errors.location && <span className="error">{errors.location}</span>}
-      </div>
-
-      <div className="form-field">
-        <label htmlFor="category">Категория</label>
-        <select
+        <TextField
           id="category"
+          select
+          label="Категория"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
         >
-          <option value="Концерт">Концерт</option>
-          <option value="Театр">Театр</option>
-          <option value="Выставка">Выставка</option>
-          <option value="Кино">Кино</option>
-        </select>
-      </div>
+          <MenuItem value="Концерт">Концерт</MenuItem>
+          <MenuItem value="Театр">Театр</MenuItem>
+          <MenuItem value="Выставка">Выставка</MenuItem>
+          <MenuItem value="Кино">Кино</MenuItem>
+        </TextField>
 
-      <button type="submit">Добавить</button>
-    </form>
+        <Button type="submit" variant="contained">
+          Добавить
+        </Button>
+      </Stack>
+    </Paper>
   );
 }
 

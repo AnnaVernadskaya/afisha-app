@@ -1,40 +1,53 @@
 import { useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { Card, CardContent, CardActions, Typography, Button } from '@mui/material';
 import { FavoritesContext } from '../context/FavoritesContext';
+import FavoriteButton from '../components/FavoriteButton';
 
 function EventDetails() {
   const { id } = useParams();
   const { events, toggleFavorite } = useContext(FavoritesContext);
-
   const event = events.find((item) => item.id === Number(id));
 
   if (!event) {
     return (
       <div>
-        <p>Мероприятие не найдено</p>
-        <Link to="/">На главную</Link>
+        <Typography gutterBottom>Мероприятие не найдено</Typography>
+        <Button component={Link} to="/">На главную</Button>
       </div>
     );
   }
 
   return (
-    <div className="event-details">
-      <h1>
-        {event.title}
-        {event.isFavorite && <span className="favorite-mark"> ★</span>}
-      </h1>
-      <p><strong>ID:</strong> {event.id}</p>
-      <p><strong>Дата:</strong> {event.date}</p>
-      <p><strong>Место:</strong> {event.location}</p>
-      <p><strong>Категория:</strong> {event.category}</p>
-      <p><strong>Описание:</strong> {event.description || 'нет описания'}</p>
+    <Card variant="outlined">
+      <CardContent>
+        <Typography variant="h4" component="h1" gutterBottom>
+          {event.title}
+          {event.isFavorite && (
+            <span role="img" aria-label="В избранном" style={{ color: 'orange' }}>
+              {' '}★
+            </span>
+          )}
+        </Typography>
+        <Typography><strong>ID:</strong> {event.id}</Typography>
+        <Typography><strong>Дата:</strong> {event.date}</Typography>
+        <Typography><strong>Место:</strong> {event.location}</Typography>
+        <Typography><strong>Категория:</strong> {event.category}</Typography>
+        <Typography>
+          <strong>Описание:</strong> {event.description || 'нет описания'}
+        </Typography>
+      </CardContent>
 
-      <button onClick={() => toggleFavorite(event.id)}>
-        {event.isFavorite ? 'Убрать из избранного' : 'В избранное'}
-      </button>
-
-      <p><Link to="/">← Назад к списку</Link></p>
-    </div>
+      <CardActions>
+        <FavoriteButton
+          id={event.id}
+          title={event.title}
+          isFavorite={event.isFavorite}
+          onToggleFavorite={toggleFavorite}
+        />
+        <Button component={Link} to="/">← Назад к списку</Button>
+      </CardActions>
+    </Card>
   );
 }
 

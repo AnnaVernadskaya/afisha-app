@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Typography, Card, CardContent, Skeleton, Stack, Alert, Button } from '@mui/material';
 
 const API_URL = 'https://jsonplaceholder.typicode.com/users';
 
@@ -33,28 +34,58 @@ useEffect(() => {
   }
 
   if (loading) {
-    return <p>Загрузка...</p>;
+    return (
+      <section>
+        <Typography variant="h5" component="h2" sx={{ mt: 4, mb: 2 }}>
+          Организаторы
+        </Typography>
+        <Stack spacing={1}>
+          {[1, 2, 3, 4].map((n) => (
+            <Card key={n} variant="outlined">
+              <CardContent>
+                <Skeleton width="40%" />
+                <Skeleton width="60%" />
+              </CardContent>
+            </Card>
+          ))}
+        </Stack>
+      </section>
+    );
   }
 
   if (error) {
     return (
-      <div className="organizers-error">
-        <p>Не удалось загрузить организаторов: {error}</p>
-        <button onClick={handleRetry}>Повторить</button>
-      </div>
+      <Alert
+        severity="error"
+        sx={{ mt: 4 }}
+        action={
+          <Button color="inherit" size="small" onClick={handleRetry}>
+            Повторить
+          </Button>
+        }
+      >
+        Не удалось загрузить организаторов: {error}
+      </Alert>
     );
   }
 
   return (
-    <section className="organizers">
-      <h2>Организаторы</h2>
-      <ul>
+    <section>
+      <Typography variant="h5" component="h2" sx={{ mt: 4, mb: 2 }}>
+        Организаторы
+      </Typography>
+      <Stack spacing={1}>
         {organizers.map((person) => (
-          <li key={person.id}>
-            {person.name} — {person.email}
-          </li>
+          <Card key={person.id} variant="outlined">
+            <CardContent>
+              <Typography>{person.name}</Typography>
+              <Typography variant="body2" color="text.secondary">
+                {person.email}
+              </Typography>
+            </CardContent>
+          </Card>
         ))}
-      </ul>
+      </Stack>
     </section>
   );
 }

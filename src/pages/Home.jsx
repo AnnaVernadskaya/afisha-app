@@ -1,4 +1,5 @@
 import { useState, useContext, useMemo } from 'react';
+import { Typography, Button, Stack } from '@mui/material';
 import { FavoritesContext } from '../context/FavoritesContext';
 import EventForm from '../components/EventForm';
 import EventList from '../components/EventList';
@@ -23,27 +24,32 @@ function Home() {
 
   return (
     <div>
-      <h1>Afisha — ближайшие мероприятия</h1>
+      <Typography variant="h4" component="h1" gutterBottom>
+        Afisha — ближайшие мероприятия
+      </Typography>
 
       <EventForm onAddEvent={addEvent} />
 
-      <div className="filters">
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mb: 2 }}>
         {filters.map((name) => (
-          <button
+          <Button
             key={name}
-            className={filter === name ? 'active' : ''}
-            onClick={() => setFilter(name)}
+            size="small"
+            variant={filter === name ? 'contained' : 'outlined'}
             aria-pressed={filter === name}
+            onClick={() => setFilter(name)}
           >
             {name}
-          </button>
+          </Button>
         ))}
-      </div>
+      </Stack>
 
-      <p>Показано: {filteredEvents.length} из {events.length}</p>
+      <Typography sx={{ mb: 2 }}>
+        Показано: {filteredEvents.length} из {events.length}
+      </Typography>
 
       {events.length > 0 && filteredEvents.length === 0 ? (
-        <p>Нет мероприятий по этому фильтру</p>
+        <Typography>Нет мероприятий по этому фильтру</Typography>
       ) : (
         <EventList events={filteredEvents} />
       )}

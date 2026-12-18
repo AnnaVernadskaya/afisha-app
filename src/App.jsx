@@ -1,4 +1,5 @@
 import { Routes, Route, Link } from 'react-router-dom';
+import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
 import { FavoritesProvider } from './context/FavoritesContext';
 import Home from './pages/Home';
 import EventDetails from './pages/EventDetails';
@@ -8,22 +9,27 @@ import './App.css';
 function App() {
   return (
     <FavoritesProvider>
-      <div className="app">
-        <header>
-          <nav className="nav" aria-label="Основное меню">
-            <Link to="/">Главная</Link>
-            <Link to="/favorites">Избранное</Link>
-          </nav>
-        </header>
+      <AppBar position="static">
+        <Toolbar component="nav" aria-label="Основное меню">
+          <Typography variant="h6" sx={{ flexGrow: 1 }}>
+            Afisha
+          </Typography>
+          <Button color="inherit" component={Link} to="/">
+            Главная
+          </Button>
+          <Button color="inherit" component={Link} to="/favorites">
+            Избранное
+          </Button>
+        </Toolbar>
+      </AppBar>
 
-        <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/events/:id" element={<EventDetails />} />
-            <Route path="/favorites" element={<Favorites />} />
-          </Routes>
-        </main>
-      </div>
+      <Container component="main" maxWidth="md" sx={{ py: 3 }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/events/:id" element={<EventDetails />} />
+          <Route path="/favorites" element={<Favorites />} />
+        </Routes>
+      </Container>
     </FavoritesProvider>
   );
 }

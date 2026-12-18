@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 import { FavoritesContext } from '../context/FavoritesContext';
 import EventList from '../components/EventList';
+import { Typography } from '@mui/material';
 
 function Favorites() {
   const { events } = useContext(FavoritesContext);
@@ -8,9 +9,11 @@ function Favorites() {
 
   return (
     <div>
-      <h1>Избранное</h1>
+      <Typography variant="h4" component="h1" gutterBottom>
+        Избранное
+      </Typography>
       {favorites.length === 0 ? (
-        <p>Избранных пока нет</p>
+        <Typography>Избранных пока нет</Typography>
       ) : (
         <EventList events={favorites} />
       )}

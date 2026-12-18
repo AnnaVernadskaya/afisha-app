@@ -1,5 +1,14 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
+import { Card, CardContent, CardActions, Typography, Box } from '@mui/material';
+import FavoriteButton from './FavoriteButton';
+
+const MONTHS = ['ЯНВ', 'ФЕВ', 'МАР', 'АПР', 'МАЙ', 'ИЮН', 'ИЮЛ', 'АВГ', 'СЕН', 'ОКТ', 'НОЯ', 'ДЕК'];
+
+function formatDate(date) {
+  const [, month, day] = date.split('-');
+  return { day: Number(day), month: MONTHS[Number(month) - 1] };
+}
 
 function EventCard({
   id,
@@ -11,28 +20,70 @@ function EventCard({
   isFavorite,
   onToggleFavorite,
 }) {
-  return (
-    <article className="event-card">
-      <h2>
-        <Link to={`/events/${id}`}>{title}</Link>
-        {isFavorite && (
-          <span className="favorite-mark" role="img" aria-label="В избранном">
-            {' '}★
-          </span>
-        )}
-      </h2>
-      <p><strong>Дата:</strong> {date}</p>
-      <p><strong>Место:</strong> {location}</p>
-      <p><strong>Категория:</strong> {category}</p>
-      <p>{description}</p>
+  const { day, month } = formatDate(date);
+    const color = '#2f7d5b';
 
-      <button
-        onClick={() => onToggleFavorite(id)}
-        aria-label={`${isFavorite ? 'Убрать из избранного' : 'В избранное'}: ${title}`}
-      >
-        {isFavorite ? 'Убрать из избранного' : 'В избранное'}
-      </button>
-    </article>
+  return (
+    <Card
+      component="article"
+      variant="outlined"
+      sx={{
+        borderTop: `10px solid ${color}`,
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        position: 'relative',
+      }}
+    >
+      <CardContent sx={{ display: 'flex', gap: 2, flexGrow: 1 }}>
+        <Box
+          aria-label={`Дата: ${date}`}
+          sx={{
+            textAlign: 'center',
+            minWidth: 56,
+            pr: 2,
+            borderRight: '2px dashed #c9bfae',
+          }}
+        >
+          <Typography sx={{ fontFamily: 'Oswald', fontSize: 34, fontWeight: 700, lineHeight: 1 }}>
+            {day}
+          </Typography>
+          <Typography sx={{ fontFamily: 'Oswald', fontSize: 14, letterSpacing: 1 }}>
+            {month}
+          </Typography>
+        </Box>
+
+        <Box>
+          <Typography variant="overline" sx={{ color, fontWeight: 700, lineHeight: 1.5 }}>
+            {category}
+          </Typography>
+          <Typography variant="h6" component="h2" className="event-title" gutterBottom>
+            <Link to={`/events/${id}`}>{title}</Link>
+            {isFavorite && (
+              <span role="img" aria-label="В избранном" style={{ color: '#d9381e' }}>
+                {' '}★
+              </span>
+            )}
+          </Typography>
+          <Typography variant="body2"><strong>Место:</strong> {location}</Typography>
+          {description && (
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+              {description}
+            </Typography>
+          )}
+        </Box>
+      </CardContent>
+
+      <CardActions className="event-card-actions"
+      sx={{ px: 2, pb: 2 }}>
+        <FavoriteButton
+          id={id}
+          title={title}
+          isFavorite={isFavorite}
+          onToggleFavorite={onToggleFavorite}
+        />
+      </CardActions>
+    </Card>
   );
 }
 

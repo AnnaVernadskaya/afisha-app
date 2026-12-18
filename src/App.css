@@ -81,3 +81,37 @@ select:focus-visible {
   outline: 3px solid #1e88e5;
   outline-offset: 2px;
 }
+
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1e88e5;
+  outline-offset: 2px;
+}
+
+.event-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.event-title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.event-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.event-card-actions {
+  position: relative;
+  z-index: 1;
+}
