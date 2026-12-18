@@ -19,7 +19,8 @@
 npm install
 npm run dev
 ```
-Приложение откроется по адресу http://localhost:5173
+Приложение откроется по адресу http://localhost:5173/afisha-app/
+(путь `/afisha-app/` задан в `vite.config.js` для публикации на GitHub Pages)
 
 ## Этапы
 Каждый этап задания — отдельный коммит в истории репозитория:
