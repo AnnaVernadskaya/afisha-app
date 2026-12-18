@@ -3,7 +3,20 @@ import { Link } from 'react-router-dom';
 import { Card, CardContent, CardActions, Typography, Box } from '@mui/material';
 import FavoriteButton from './FavoriteButton';
 
-const MONTHS = ['ЯНВ', 'ФЕВ', 'МАР', 'АПР', 'МАЙ', 'ИЮН', 'ИЮЛ', 'АВГ', 'СЕН', 'ОКТ', 'НОЯ', 'ДЕК'];
+const MONTHS = [
+  'ЯНВ',
+  'ФЕВ',
+  'МАР',
+  'АПР',
+  'МАЙ',
+  'ИЮН',
+  'ИЮЛ',
+  'АВГ',
+  'СЕН',
+  'ОКТ',
+  'НОЯ',
+  'ДЕК',
+];
 
 function formatDate(date) {
   const [, month, day] = date.split('-');
@@ -21,7 +34,7 @@ function EventCard({
   onToggleFavorite,
 }) {
   const { day, month } = formatDate(date);
-    const color = '#2f7d5b';
+  const color = '#2f7d5b';
 
   return (
     <Card
@@ -37,7 +50,8 @@ function EventCard({
     >
       <CardContent sx={{ display: 'flex', gap: 2, flexGrow: 1 }}>
         <Box
-          aria-label={`Дата: ${date}`}
+          component="time"
+          dateTime={date}
           sx={{
             textAlign: 'center',
             minWidth: 56,
@@ -45,27 +59,51 @@ function EventCard({
             borderRight: '2px dashed #c9bfae',
           }}
         >
-          <Typography sx={{ fontFamily: 'Oswald', fontSize: 34, fontWeight: 700, lineHeight: 1 }}>
+          <Typography
+            sx={{
+              fontFamily: 'Oswald',
+              fontSize: 34,
+              fontWeight: 700,
+              lineHeight: 1,
+            }}
+          >
             {day}
           </Typography>
-          <Typography sx={{ fontFamily: 'Oswald', fontSize: 14, letterSpacing: 1 }}>
+          <Typography
+            sx={{ fontFamily: 'Oswald', fontSize: 14, letterSpacing: 1 }}
+          >
             {month}
           </Typography>
         </Box>
 
         <Box>
-          <Typography variant="overline" sx={{ color, fontWeight: 700, lineHeight: 1.5 }}>
+          <Typography
+            variant="overline"
+            sx={{ color, fontWeight: 700, lineHeight: 1.5 }}
+          >
             {category}
           </Typography>
-          <Typography variant="h6" component="h2" className="event-title" gutterBottom>
+          <Typography
+            variant="h6"
+            component="h2"
+            className="event-title"
+            gutterBottom
+          >
             <Link to={`/events/${id}`}>{title}</Link>
             {isFavorite && (
-              <span role="img" aria-label="В избранном" style={{ color: '#d9381e' }}>
-                {' '}★
+              <span
+                role="img"
+                aria-label="В избранном"
+                style={{ color: '#c98a1b' }}
+              >
+                {' '}
+                ★
               </span>
             )}
           </Typography>
-          <Typography variant="body2"><strong>Место:</strong> {location}</Typography>
+          <Typography variant="body2">
+            <strong>Место:</strong> {location}
+          </Typography>
           {description && (
             <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
               {description}
@@ -74,8 +112,7 @@ function EventCard({
         </Box>
       </CardContent>
 
-      <CardActions className="event-card-actions"
-      sx={{ px: 2, pb: 2 }}>
+      <CardActions className="event-card-actions" sx={{ px: 2, pb: 2 }}>
         <FavoriteButton
           id={id}
           title={title}

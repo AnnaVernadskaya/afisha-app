@@ -1,16 +1,31 @@
-# React + Vite
+# Afisha — афиша мероприятий
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебный проект по курсу «Веб-ориентированные базы данных».
+Выполнила: Вернадская А.А., группа МИСТ-25-3-1.
 
-Currently, two official plugins are available:
+**Демо:** [annavernadskaya.github.io/afisha-app](https://annavernadskaya.github.io/afisha-app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Приложение на React для просмотра ближайших мероприятий: список карточек, избранное, фильтры по категориям, добавление мероприятия через форму, страница мероприятия и список организаторов, загружаемый с внешнего API.
 
-## React Compiler
+## Технологии
+- React + Vite
+- React Router — страницы `/`, `/events/:id`, `/favorites`
+- Context API — общий список мероприятий и избранное (`FavoritesContext`)
+- Material UI — дизайн-система: своя тема, AppBar, Card, Snackbar, Dialog, Skeleton
+- JSONPlaceholder — внешний API для списка организаторов
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Как запустить
+```bash
+npm install
+npm run dev
+```
+Приложение откроется по адресу http://localhost:5173
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Этапы
+Каждый этап задания — отдельный коммит в истории репозитория:
+1. Компоненты, props, списки
+2. State, события, избранное и фильтры
+3. Форма с валидацией, загрузка данных с API
+4. Роутинг и Context API
+5. Оптимизация (memo, useCallback, useMemo) и доступность
+6. Material UI, Toast, Modal, Skeleton

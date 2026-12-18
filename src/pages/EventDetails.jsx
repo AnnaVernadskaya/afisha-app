@@ -24,7 +24,7 @@ function EventDetails() {
         <Typography variant="h4" component="h1" gutterBottom>
           {event.title}
           {event.isFavorite && (
-            <span role="img" aria-label="В избранном" style={{ color: 'orange' }}>
+            <span role="img" aria-label="В избранном" style={{ color: '#c98a1b' }}>
               {' '}★
             </span>
           )}
